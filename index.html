@@ -1,1 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Yaku | Prospecção Ativa com IA no LinkedIn</title>
+<meta name="description" content="Descubra como mentores e consultores estão fechando 30 a 40 reuniões qualificadas por mês usando IA no LinkedIn.">
+<style>
+  :root {
+    --purple: #6C3EF5;
+    --purple-dark: #4A25CC;
+    --purple-light: #9B72FF;
+    --bg: #0D0B1A;
+    --bg-card: #16122A;
+    --bg-card2: #1E1935;
+    --text: #F0EEF8;
+    --text-muted: #9990BB;
+    --border: #2E2850;
+    --green: #22C55E;
+    --red: #EF4444;
+    --gold: #F59E0B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0D0B1A 0%, #1A1035 50%, #0D0B1A 100%);
+    padding: 60px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(108,62,245,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,62,245,0.2);
+    border: 1px solid rgba(108,62,245,0.5);
+    color: var(--purple-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 span { color: var(--purple-light); }
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 19px);
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+  .hero-proof {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .proof-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .proof-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--purple-light);
+  }
+  .proof-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .hero-cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 18px 40px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(108,62,245,0.4);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .hero-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,62,245,0.55); }
+  .hero-cta-sub { font-size: 12px; color: var(--text-muted); margin-top: 12px; }
+
+  /* ── PAIN SECTION ─────────────────────────────────────────── */
+  .pain-section {
+    background: var(--bg-card);
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-inner { max-width: 720px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--purple-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .pain-section h2 {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    margin-bottom: 32px;
+    line-height: 1.3;
+  }
+  .pain-list { display: flex; flex-direction: column; gap: 16px; }
+  .pain-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    padding: 16px 20px;
+    border-radius: 10px;
+  }
+  .pain-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .pain-text { font-size: 15px; color: #D0CCE8; }
+  .pain-text strong { color: var(--text); }
+
+  /* ── SOLUTION ─────────────────────────────────────────────── */
+  .solution-section { padding: 60px 24px; }
+  .solution-section h2 {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .solution-section .lead {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+  .solution-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .sol-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--purple);
+    padding: 20px;
+    border-radius: 12px;
+  }
+  .sol-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .sol-card-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .sol-card-text { font-size: 13px; color: var(--text-muted); }
+
+  /* ── FORM SECTION ─────────────────────────────────────────── */
+  .form-section {
+    background: var(--bg-card);
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .form-section h2 {
+    font-size: clamp(22px, 3.5vw, 28px);
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .form-section .form-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  /* Progress bar */
+  .progress-wrap { max-width: 560px; margin: 0 auto 32px; }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label { font-size: 13px; color: var(--text-muted); }
+  .progress-step { font-size: 13px; color: var(--purple-light); font-weight: 600; }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple), var(--purple-light));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  /* Form card */
+  .form-card {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .step { display: none; }
+  .step.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .step-q {
+    font-size: clamp(17px, 3vw, 20px);
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .step-hint { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+
+  /* Options grid */
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .option:hover { border-color: var(--purple-light); background: rgba(108,62,245,0.08); }
+  .option.selected {
+    border-color: var(--purple);
+    background: rgba(108,62,245,0.18);
+  }
+  .option-icon { font-size: 22px; flex-shrink: 0; }
+  .option-text { font-size: 15px; font-weight: 500; }
+  .option-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  /* Input fields */
+  .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .field-label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .field-input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 16px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+  .field-input:focus { border-color: var(--purple); }
+  .field-input::placeholder { color: #5A5478; }
+
+  /* Navigation buttons */
+  .nav-btns { display: flex; gap: 12px; align-items: center; }
+  .btn-back {
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-back:hover { border-color: var(--text-muted); color: var(--text); }
+  .btn-next {
+    flex: 1;
+    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    box-shadow: 0 4px 20px rgba(108,62,245,0.35);
+  }
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(108,62,245,0.5); }
+  .btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* ── THANK YOU ─────────────────────────────────────────────── */
+  #thankyou {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+    animation: fadeIn 0.4s ease;
+  }
+  .ty-icon { font-size: 56px; margin-bottom: 16px; }
+  .ty-title { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+  .ty-sub { font-size: 16px; color: var(--text-muted); margin-bottom: 32px; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 18px 36px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.45); }
+  .ty-note { font-size: 13px; color: var(--text-muted); margin-top: 16px; }
+
+  /* ── FOOTER ───────────────────────────────────────────────── */
+  .footer {
+    padding: 32px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .footer strong { color: var(--text); }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────── */
+  @media (max-width: 480px) {
+    .form-card { padding: 24px 18px; }
+    .hero-proof { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">Prospecção Ativa · LinkedIn · IA</div>
+  <h1>De 0 a <span>40 Reuniões Qualificadas</span> por Mês — Sem Depender de Indicação</h1>
+  <p class="hero-sub">Para mentores e consultores que querem encher a agenda com os clientes certos usando IA no LinkedIn — sem robozinho, sem spam.</p>
+
+  <div class="hero-proof">
+    <div class="proof-item">
+      <span class="proof-number">40+</span>
+      <span class="proof-label">Reuniões/mês</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-number">7 dias</span>
+      <span class="proof-label">Para ver resultado</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-number">100%</span>
+      <span class="proof-label">Prospecção ativa</span>
+    </div>
+  </div>
+
+  <a href="#form" class="hero-cta-btn" onclick="scrollToForm()">
+    Quero Saber se Funciona pra Mim →
+  </a>
+  <p class="hero-cta-sub">Responde 6 perguntas rápidas — sem compromisso</p>
+</section>
+
+<!-- ── DOR ────────────────────────────────────────────────────── -->
+<section class="pain-section">
+  <div class="section-inner">
+    <p class="section-label">Reconhece isso?</p>
+    <h2>A maioria dos mentores excelentes está perdendo clientes por um único motivo</h2>
+    <div class="pain-list">
+      <div class="pain-item">
+        <span class="pain-icon">😩</span>
+        <div class="pain-text"><strong>Agenda vazia mesmo tendo resultado</strong> — você entrega transformação real, mas continua esperando indicação chegar</div>
+      </div>
+      <div class="pain-item">
+        <span class="pain-icon">📵</span>
+        <div class="pain-text"><strong>LinkedIn travado</strong> — já tentou mandar mensagem mas pareceu vendedor, insistente ou não teve resposta</div>
+      </div>
+      <div class="pain-item">
+        <span class="pain-icon">🎢</span>
+        <div class="pain-text"><strong>Receita irregular</strong> — um mês bom, dois fracos — sem previsibilidade para planejar crescimento</div>
+      </div>
+      <div class="pain-item">
+        <span class="pain-icon">⏳</span>
+        <div class="pain-text"><strong>Tempo desperdiçado em leads frios</strong> — quando você consegue uma conversa, a pessoa não tem perfil ou orçamento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOLUÇÃO ────────────────────────────────────────────────── -->
+<section class="solution-section">
+  <div class="section-inner">
+    <p class="section-label">O método</p>
+    <h2>Prospecção Ativa com IA no LinkedIn — o que mudamos para você</h2>
+    <p class="lead">Não é robozinho. Não é envio em massa. É uma sequência de mensagens personalizada por IA, enviada para o seu ICP exato, no momento certo.</p>
+    <div class="solution-cards">
+      <div class="sol-card">
+        <div class="sol-card-icon">🎯</div>
+        <div class="sol-card-title">ICP Mapeado</div>
+        <div class="sol-card-text">Identificamos exatamente quem tem perfil e orçamento para comprar de você</div>
+      </div>
+      <div class="sol-card">
+        <div class="sol-card-icon">🤖</div>
+        <div class="sol-card-title">IA Personaliza</div>
+        <div class="sol-card-text">Cada mensagem é única — referencia algo real do perfil do lead</div>
+      </div>
+      <div class="sol-card">
+        <div class="sol-card-icon">📅</div>
+        <div class="sol-card-title">Agenda Cheia</div>
+        <div class="sol-card-text">30 a 40 reuniões qualificadas por mês com quem já quer resolver o problema</div>
+      </div>
+      <div class="sol-card">
+        <div class="sol-card-icon">📊</div>
+        <div class="sol-card-title">Tudo Medido</div>
+        <div class="sol-card-text">Você acompanha taxa de resposta, reuniões agendadas e pipeline em tempo real</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FORMULÁRIO ─────────────────────────────────────────────── -->
+<section class="form-section" id="form">
+  <h2>Descobre se funciona para o seu negócio</h2>
+  <p class="form-subtitle">6 perguntas — leva menos de 2 minutos</p>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label" id="prog-label">Pergunta 1 de 6</span>
+      <span class="progress-step" id="prog-pct">17%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="prog-fill" style="width:17%"></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+
+    <!-- STEP 1 — Perfil -->
+    <div class="step active" id="step-1">
+      <p class="step-q">Qual é o seu perfil hoje?</p>
+      <p class="step-hint">Escolha o que mais se aproxima da sua situação</p>
+      <div class="options" id="opts-1">
+        <div class="option" onclick="select(1,'Mentor / Especialista')">
+          <span class="option-icon">🏆</span>
+          <div><div class="option-text">Mentor / Especialista</div><div class="option-sub">Vendo conhecimento, mentoria ou consultoria</div></div>
+        </div>
+        <div class="option" onclick="select(1,'Consultor B2B')">
+          <span class="option-icon">💼</span>
+          <div><div class="option-text">Consultor B2B</div><div class="option-sub">Atendo empresas com projetos ou contratos</div></div>
+        </div>
+        <div class="option" onclick="select(1,'Coach / Terapeuta')">
+          <span class="option-icon">🌱</span>
+          <div><div class="option-text">Coach / Terapeuta</div><div class="option-sub">Acompanhamento individual ou em grupo</div></div>
+        </div>
+        <div class="option" onclick="select(1,'Outro especialista')">
+          <span class="option-icon">✨</span>
+          <div><div class="option-text">Outro tipo de especialista</div><div class="option-sub">Mas vendo serviço de alto valor</div></div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-next" id="next-1" onclick="goNext(2)" disabled>Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 — Faturamento -->
+    <div class="step" id="step-2">
+      <p class="step-q">Qual é o seu faturamento mensal atual?</p>
+      <p class="step-hint">Não precisa ser exato — uma faixa já ajuda</p>
+      <div class="options" id="opts-2">
+        <div class="option" onclick="select(2,'Menos de R$ 10.000/mês')">
+          <span class="option-icon">🌱</span>
+          <div><div class="option-text">Menos de R$ 10.000/mês</div><div class="option-sub">Ainda construindo consistência</div></div>
+        </div>
+        <div class="option" onclick="select(2,'Entre R$ 10.000 e R$ 30.000/mês')">
+          <span class="option-icon">📈</span>
+          <div><div class="option-text">Entre R$ 10.000 e R$ 30.000/mês</div><div class="option-sub">Já tenho resultado, quero escalar</div></div>
+        </div>
+        <div class="option" onclick="select(2,'Entre R$ 30.000 e R$ 80.000/mês')">
+          <span class="option-icon">🚀</span>
+          <div><div class="option-text">Entre R$ 30.000 e R$ 80.000/mês</div><div class="option-sub">Crescendo, mas falta previsibilidade</div></div>
+        </div>
+        <div class="option" onclick="select(2,'Acima de R$ 80.000/mês')">
+          <span class="option-icon">💎</span>
+          <div><div class="option-text">Acima de R$ 80.000/mês</div><div class="option-sub">Operação rodando, quero novo canal</div></div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="goBack(1)">← Voltar</button>
+        <button class="btn-next" id="next-2" onclick="goNext(3)" disabled>Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 — Dor principal -->
+    <div class="step" id="step-3">
+      <p class="step-q">Qual é o seu maior desafio para vender mais hoje?</p>
+      <p class="step-hint">Escolha o que trava mais o seu crescimento</p>
+      <div class="options" id="opts-3">
+        <div class="option" onclick="select(3,'Não tenho reuniões suficientes com quem tem perfil')">
+          <span class="option-icon">📵</span>
+          <div><div class="option-text">Não tenho reuniões suficientes com quem tem perfil</div></div>
+        </div>
+        <div class="option" onclick="select(3,'Dependo de indicação e não consigo prever o próximo mês')">
+          <span class="option-icon">🎲</span>
+          <div><div class="option-text">Dependo de indicação — sem previsibilidade</div></div>
+        </div>
+        <div class="option" onclick="select(3,'Já tentei prospectar no LinkedIn mas não funcionou')">
+          <span class="option-icon">😤</span>
+          <div><div class="option-text">Já tentei prospectar no LinkedIn mas não funcionou</div></div>
+        </div>
+        <div class="option" onclick="select(3,'Tenho leads mas perco tempo com quem não fecha')">
+          <span class="option-icon">⏳</span>
+          <div><div class="option-text">Tenho leads mas perco tempo com quem não fecha</div></div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="goBack(2)">← Voltar</button>
+        <button class="btn-next" id="next-3" onclick="goNext(4)" disabled>Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 — Meta -->
+    <div class="step" id="step-4">
+      <p class="step-q">Qual meta você quer atingir nos próximos 90 dias?</p>
+      <p class="step-hint">Seja ambicioso — é para isso que o método foi desenhado</p>
+      <div class="options" id="opts-4">
+        <div class="option" onclick="select(4,'Dobrar meu faturamento atual')">
+          <span class="option-icon">✌️</span>
+          <div><div class="option-text">Dobrar meu faturamento atual</div><div class="option-sub">2x o que eu já faço hoje</div></div>
+        </div>
+        <div class="option" onclick="select(4,'Vender R$ 20.000 ou mais por semana')">
+          <span class="option-icon">📅</span>
+          <div><div class="option-text">Vender R$ 20.000 ou mais por semana</div><div class="option-sub">Consistência semanal previsível</div></div>
+        </div>
+        <div class="option" onclick="select(4,'Chegar em R$ 100.000/mês')">
+          <span class="option-icon">🎯</span>
+          <div><div class="option-text">Chegar em R$ 100.000/mês</div><div class="option-sub">A marca do negócio estruturado</div></div>
+        </div>
+        <div class="option" onclick="select(4,'Faturar R$ 100.000 nos próximos 90 dias')">
+          <span class="option-icon">🏆</span>
+          <div><div class="option-text">Faturar R$ 100.000 nos próximos 90 dias</div><div class="option-sub">Meta sprint — alta intensidade</div></div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="goBack(3)">← Voltar</button>
+        <button class="btn-next" id="next-4" onclick="goNext(5)" disabled>Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5 — Investimento -->
+    <div class="step" id="step-5">
+      <p class="step-q">Quanto você estaria disposto a investir mensalmente para ter um canal ativo gerando reuniões qualificadas?</p>
+      <p class="step-hint">Sem compromisso — isso ajuda a entender qual estrutura faz sentido para você</p>
+      <div class="options" id="opts-5">
+        <div class="option" onclick="select(5,'Até R$ 500/mês')">
+          <span class="option-icon">💰</span>
+          <div><div class="option-text">Até R$ 500/mês</div><div class="option-sub">Investimento inicial baixo</div></div>
+        </div>
+        <div class="option" onclick="select(5,'Entre R$ 500 e R$ 2.000/mês')">
+          <span class="option-icon">💰💰</span>
+          <div><div class="option-text">Entre R$ 500 e R$ 2.000/mês</div><div class="option-sub">Invisto se o retorno for claro</div></div>
+        </div>
+        <div class="option" onclick="select(5,'Entre R$ 2.000 e R$ 5.000/mês')">
+          <span class="option-icon">💰💰💰</span>
+          <div><div class="option-text">Entre R$ 2.000 e R$ 5.000/mês</div><div class="option-sub">Já invisto em crescimento</div></div>
+        </div>
+        <div class="option" onclick="select(5,'Acima de R$ 5.000/mês se o ROI justificar')">
+          <span class="option-icon">🚀</span>
+          <div><div class="option-text">Acima de R$ 5.000/mês se o ROI justificar</div><div class="option-sub">Escalo o que funciona</div></div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="goBack(4)">← Voltar</button>
+        <button class="btn-next" id="next-5" onclick="goNext(6)" disabled>Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 6 — Contato -->
+    <div class="step" id="step-6">
+      <p class="step-q">Ótimo! Para te mandar os detalhes, preciso de dois dados</p>
+      <p class="step-hint">Você receberá uma mensagem direta no WhatsApp com as informações personalizadas para o seu perfil</p>
+      <div class="field-group">
+        <label class="field-label">Seu primeiro nome</label>
+        <input type="text" class="field-input" id="f-name" placeholder="Como posso te chamar?" oninput="checkStep6()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Seu WhatsApp (com DDD)</label>
+        <input type="tel" class="field-input" id="f-phone" placeholder="(11) 99999-9999" oninput="checkStep6()">
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="goBack(5)">← Voltar</button>
+        <button class="btn-next" id="next-6" onclick="submit()" disabled>Ver se tenho vagas →</button>
+      </div>
+    </div>
+
+    <!-- THANK YOU -->
+    <div id="thankyou">
+      <div class="ty-icon">🎉</div>
+      <div class="ty-title" id="ty-title">Perfeito, <span id="ty-name"></span>!</div>
+      <p class="ty-sub">Seu perfil tem fit com o método. Clica no botão abaixo para falar diretamente comigo no WhatsApp e verificarmos se tem vaga disponível esta semana.</p>
+      <a class="btn-whatsapp" id="wa-link" href="#" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Falar com German no WhatsApp
+      </a>
+      <p class="ty-note">Vagas limitadas — respondo em até 2 horas</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="footer">
+  <strong>German Yaku</strong> · Prospecção Ativa LinkedIn via IA · Maio 2026<br>
+  <span style="font-size:12px;margin-top:4px;display:block">@germanyaku</span>
+</footer>
+
+<script>
+  const WHATSAPP = '5511930688146';
+  const answers = {};
+
+  function scrollToForm() {
+    document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function select(step, value) {
+    answers['step' + step] = value;
+    // Update UI
+    const opts = document.querySelectorAll('#opts-' + step + ' .option');
+    opts.forEach(o => {
+      o.classList.toggle('selected', o.querySelector('.option-text').textContent.trim().startsWith(value.substring(0, 20)));
+    });
+    // More precise: match by onclick value
+    document.querySelectorAll('#opts-' + step + ' .option').forEach(o => {
+      const fn = o.getAttribute('onclick');
+      o.classList.toggle('selected', fn && fn.includes(value.replace(/'/g, "\\'")));
+    });
+    document.getElementById('next-' + step).disabled = false;
+  }
+
+  function goNext(step) {
+    document.querySelector('.step.active').classList.remove('active');
+    document.getElementById('step-' + step).classList.add('active');
+    updateProgress(step);
+    window.scrollTo({ top: document.getElementById('form').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  function goBack(step) {
+    document.querySelector('.step.active').classList.remove('active');
+    document.getElementById('step-' + step).classList.add('active');
+    updateProgress(step);
+    window.scrollTo({ top: document.getElementById('form').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  function updateProgress(step) {
+    const pct = Math.round((step / 6) * 100);
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-label').textContent = 'Pergunta ' + step + ' de 6';
+    document.getElementById('prog-pct').textContent = pct + '%';
+  }
+
+  function checkStep6() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    document.getElementById('next-6').disabled = !(name.length > 1 && phone.length > 7);
+  }
+
+  function submit() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    answers['nome'] = name;
+    answers['whatsapp'] = phone;
+
+    // Build WhatsApp message
+    const msg = [
+      `Oi German! Acabei de responder o formulário.`,
+      ``,
+      `📋 *Meu perfil:*`,
+      `• Sou: ${answers.step1 || '-'}`,
+      `• Faturamento: ${answers.step2 || '-'}`,
+      `• Maior desafio: ${answers.step3 || '-'}`,
+      `• Meta em 90 dias: ${answers.step4 || '-'}`,
+      `• Investimento disponível: ${answers.step5 || '-'}`,
+      ``,
+      `Quero saber se tenho vaga disponível!`
+    ].join('\n');
+
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('wa-link').href = url;
+
+    // Show thank you
+    document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
+    document.getElementById('thankyou').style.display = 'block';
+    document.getElementById('ty-name').textContent = name.split(' ')[0];
+    document.querySelector('.progress-wrap').style.display = 'none';
+
+    window.scrollTo({ top: document.getElementById('form').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  // Smooth scroll for CTA button
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.hero-cta-btn').addEventListener('click', function(e) {
+      e.preventDefault();
+      scrollToForm();
+    });
+  });
+</script>
+</body>
+</html>
 
